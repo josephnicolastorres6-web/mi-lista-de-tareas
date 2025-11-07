@@ -3,28 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Lista de Tareas</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Lista de Tareas - Eventos JS</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f6fa;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      color: #3a2ea5;
+    }
+
+    .contenedor-input {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    input {
+      padding: 10px;
+      width: 250px;
+      border: 2px solid #3a2ea5;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #3a2ea5;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #2c2380;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #fff;
+      margin: 5px 0;
+      padding: 10px;
+      width: 300px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .completada {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .btn-eliminar {
+      background-color: crimson;
+      border: none;
+      color: white;
+      border-radius: 50%;
+      width: 25px;
+      height: 25px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>📝 Mi Lista de Tareas</h1>
-  </header>
+  <h1>📝 Lista de Tareas</h1>
 
-  <main>
-    <div class="contenedor-input">
-      <input type="text" id="tareaInput" placeholder="Escribe una tarea...">
-      <button id="btnAgregar">Agregar</button>
-    </div>
+  <div class="contenedor-input">
+    <input type="text" id="tareaInput" placeholder="Escribe una tarea...">
+    <button id="btnAgregar">Agregar</button>
+  </div>
 
-    <ul id="listaTareas"></ul>
-  </main>
+  <ul id="listaTareas"></ul>
 
   <footer>
     <p>© 2025 Proyecto de práctica - Eventos JS</p>
   </footer>
 
-  
-  <script src="script.js"></script>
+  <script>
+    const input = document.getElementById("tareaInput");
+    const btnAgregar = document.getElementById("btnAgregar");
+    const lista = document.getElementById("listaTareas");
+
+    btnAgregar.addEventListener("click", () => {
+      const texto = input.value.trim();
+
+      if (texto === "") {
+        alert("Por favor, escribe una tarea antes de agregarla.");
+        return;
+      }
+
+      const li = document.createElement("li");
+      const span = document.createElement("span");
+      const btnEliminar = document.createElement("button");
+
+      span.textContent = texto;
+      btnEliminar.textContent = "x";
+      btnEliminar.classList.add("btn-eliminar");
+
+      span.addEventListener("click", () => {
+        span.classList.toggle("completada");
+      });
+
+      btnEliminar.addEventListener("click", () => {
+        li.remove();
+      });
+
+      li.appendChild(span);
+      li.appendChild(btnEliminar);
+      lista.appendChild(li);
+
+      input.value = "";
+    });
+  </script>
 </body>
 </html>
